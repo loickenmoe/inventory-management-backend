@@ -107,9 +107,25 @@ public class CategorieServiceImpl implements CategorieService {
     public void delete(Integer id) {
         if (id == null) {
             log.error("Categorie ID is null");
-            return;
+            throw new InvalidEntityException(
+                    "L'ID de la categorie ne peut pas etre null",
+                    ErrorCodes.CATEGORIE_NOT_VALID,
+                    Collections.emptyList()
+            );
         }
+        
+        // Vérifier si la catégorie existe avant de la supprimer
+        Optional<Categorie> existingCategorie = categorieRepository.findById(id);
+        if (existingCategorie.isEmpty()) {
+            log.error("Categorie with ID {} not found for deletion", id);
+            throw new EntityNotFoundException(
+                    "Aucune categorie avec l'ID " + id + " n'a ete trouvee dans la BDD",
+                    ErrorCodes.CATEGORIE_NOT_FOUND
+            );
+        }
+        
         categorieRepository.deleteById(id);
+        log.info("Categorie with ID {} has been successfully deleted", id);
     }
 
     @Override

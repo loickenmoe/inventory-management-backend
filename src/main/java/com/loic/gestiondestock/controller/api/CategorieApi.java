@@ -26,7 +26,7 @@ public interface CategorieApi {
     List<CategorieResponseDto> findAll();
 
     @DeleteMapping(value = "/delete/{idCategorie}")
-    void delete(@PathVariable("idCategorie") Integer id);
+    ResponseEntity<Void> delete(@PathVariable("idCategorie") Integer id);
 
     @Operation(summary = "Mettre à jour une catégorie existante")
     @PutMapping(value = "/update/{idCategorie}", consumes = MediaType.APPLICATION_JSON_VALUE, produces = MediaType.APPLICATION_JSON_VALUE)

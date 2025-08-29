@@ -4,6 +4,8 @@ import com.loic.gestiondestock.dto.RolesRequestDto;
 import com.loic.gestiondestock.dto.RolesResponseDto;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.parameters.RequestBody;
+import io.swagger.v3.oas.annotations.responses.ApiResponse;
+import io.swagger.v3.oas.annotations.responses.ApiResponses;
 import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
@@ -25,8 +27,13 @@ public interface RolesApi {
     @GetMapping(value = "/showAll", produces = MediaType.APPLICATION_JSON_VALUE)
     List<RolesResponseDto> findAll();
 
+    @Operation(summary = "Supprimer un rôle par son ID")
+    @ApiResponses(value = {
+            @ApiResponse(responseCode = "204", description = "Rôle supprimé avec succès"),
+            @ApiResponse(responseCode = "404", description = "Rôle non trouvé")
+    })
     @DeleteMapping(value = "/delete/{idRole}")
-    void delete(@PathVariable("idRole") Integer id);
+    ResponseEntity<Void> delete(@PathVariable("idRole") Integer id);
 
     @Operation(summary = "Mettre à jour un rôle existant")
     @PutMapping(value = "/update/{idRole}", consumes = MediaType.APPLICATION_JSON_VALUE, produces = MediaType.APPLICATION_JSON_VALUE)

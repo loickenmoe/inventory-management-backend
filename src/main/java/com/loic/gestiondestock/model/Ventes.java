@@ -1,13 +1,11 @@
 package com.loic.gestiondestock.model;
 
-import jakarta.persistence.Column;
-import jakarta.persistence.Entity;
-import jakarta.persistence.OneToMany;
-import jakarta.persistence.Table;
+import jakarta.persistence.*;
 import lombok.*;
 import lombok.experimental.SuperBuilder;
 
 import java.time.Instant;
+import java.util.ArrayList;
 import java.util.List;
 
 @Getter
@@ -16,6 +14,7 @@ import java.util.List;
 @NoArgsConstructor
 @AllArgsConstructor
 @EqualsAndHashCode(callSuper = true)
+@Data
 @Entity
 @Table(name = "ventes")
 public class Ventes extends AbstractEntity {
@@ -29,10 +28,15 @@ public class Ventes extends AbstractEntity {
     @Column(name = "commentaire")
     private String commentaire;
 
-    @OneToMany(mappedBy = "vente")
-    private List<LigneVente> ligneVentes;
+    @OneToMany(mappedBy = "vente", cascade = CascadeType.ALL, orphanRemoval = true)
+    private List<LigneVente> ligneVentes = new ArrayList<>();
 
-    //attribut ajouté dans toutes les classes/entités sauf entreprise et utilisateur pour faciliter la recherche des données
     @Column(name = "entreprise_id")
     private Integer entreprise_id;
+
+    // Nouvelle relation vers CommandeClient
+    @ManyToOne
+    @JoinColumn(name = "commande_client_id")
+    private CommandeClient commandeClient;
 }
+

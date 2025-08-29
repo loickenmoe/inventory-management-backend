@@ -12,7 +12,7 @@ import lombok.NoArgsConstructor;
 public class RolesResponseDto {
     private Integer id;
     private String roleName;
-    private UtilisateurResponseDto utilisateur;
+    private Integer utilisateurId;
     private Integer entrepriseId;
 
     // Méthode utilitaire pour convertir une entité en DTO
@@ -21,7 +21,8 @@ public class RolesResponseDto {
         return RolesResponseDto.builder()
                 .id(roles.getId())
                 .roleName(roles.getRoleName() != null ? roles.getRoleName().name() : null)
+                .utilisateurId(roles.getUtilisateur() != null ? roles.getUtilisateur().getId() : null)
                 .entrepriseId(roles.getEntreprise_id())
                 .build();
     }
-} 
+}

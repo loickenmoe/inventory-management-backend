@@ -12,7 +12,9 @@ public class VentesValidator {
 
         if (ventesDto == null) {
             errors.add("Veillez renseigner le code de la vente");
+            errors.add("Veillez renseigner la date de la vente");
             errors.add("Veillez renseigner le commantaire de la vente");
+            return errors;
         }
 
         if (!StringUtils.hasLength(ventesDto.getCode())){

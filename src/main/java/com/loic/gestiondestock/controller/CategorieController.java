@@ -40,8 +40,9 @@ public class CategorieController implements CategorieApi {
     }
 
     @Override
-    public void delete(@PathVariable("idCategorie") Integer id) {
+    public ResponseEntity<Void> delete(@PathVariable("idCategorie") Integer id) {
         categorieService.delete(id);
+        return ResponseEntity.noContent().build();
     }
 
     @Override

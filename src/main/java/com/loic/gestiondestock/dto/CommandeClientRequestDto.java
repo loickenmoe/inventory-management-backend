@@ -1,30 +1,50 @@
 package com.loic.gestiondestock.dto;
 
+import com.fasterxml.jackson.annotation.JsonFormat;
+import com.loic.gestiondestock.model.CommandeClient;
+import jakarta.validation.constraints.FutureOrPresent;
+import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.NotNull;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Data;
 import lombok.NoArgsConstructor;
 
 import java.time.Instant;
+import java.time.LocalDate;
+import java.time.ZoneId;
 
 @Data
 @Builder
 @NoArgsConstructor
 @AllArgsConstructor
 public class CommandeClientRequestDto {
+
+    @NotBlank(message = "Le code de la commande client est obligatoire")
     private String code;
-    private Instant dateCommande;
+
+    @NotNull(message = "La date de la commande client est obligatoire")
+    @FutureOrPresent(message = "La date de la commande doit être aujourd'hui ou dans le futur")
+    @JsonFormat(shape = JsonFormat.Shape.STRING, pattern = "yyyy-MM-dd")
+    private LocalDate dateCommande;
+
     private Integer entrepriseId;
     private Integer clientId;
 
-    // Méthode utilitaire pour convertir en entité
-    public static com.loic.gestiondestock.model.CommandeClient toEntity(CommandeClientRequestDto dto) {
+    // Conversion vers l'entité
+    public static CommandeClient toEntity(CommandeClientRequestDto dto) {
         if (dto == null) return null;
-        com.loic.gestiondestock.model.CommandeClient commandeClient = new com.loic.gestiondestock.model.CommandeClient();
+        CommandeClient commandeClient = new CommandeClient();
         commandeClient.setCode(dto.getCode());
-        commandeClient.setDateCommande(dto.getDateCommande());
+
+        // Conversion LocalDate -> Instant
+        if (dto.getDateCommande() != null) {
+            commandeClient.setDateCommande(dto.getDateCommande()
+                    .atStartOfDay(ZoneId.systemDefault())
+                    .toInstant());
+        }
+
         commandeClient.setEntreprise_id(dto.getEntrepriseId());
-        // L'association du client se fait dans le service à partir de l'id
         return commandeClient;
     }
-} 
+}

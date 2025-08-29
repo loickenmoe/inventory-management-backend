@@ -19,7 +19,6 @@ public class MvtStkResponseDto {
     private BigDecimal quantite;
     private TypeMvtStk typeMvt;
     private ArticleResponseDto article;
-    private Integer entrepriseId;
 
     // Méthode utilitaire pour convertir une entité en DTO
     public static MvtStkResponseDto fromEntity(com.loic.gestiondestock.model.MvtStk mvtStk) {
@@ -29,7 +28,7 @@ public class MvtStkResponseDto {
                 .dateMvt(mvtStk.getDateMvt())
                 .quantite(mvtStk.getQuantite())
                 .typeMvt(mvtStk.getTypeMvt())
-                .entrepriseId(mvtStk.getEntreprise_id())
+                .article(mvtStk.getArticle() != null ? ArticleResponseDto.fromEntity(mvtStk.getArticle()) : null)
                 .build();
     }
-} 
+}

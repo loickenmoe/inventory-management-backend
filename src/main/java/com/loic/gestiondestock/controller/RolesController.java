@@ -7,6 +7,7 @@ import com.loic.gestiondestock.service.RolesService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RestController;
 import org.springframework.security.access.prepost.PreAuthorize;
 
@@ -24,7 +25,7 @@ public class RolesController implements RolesApi {
     }
 
     @Override
-    public ResponseEntity<RolesResponseDto> save(RolesRequestDto rolesDto) {
+    public ResponseEntity<RolesResponseDto> save(@RequestBody RolesRequestDto rolesDto) {
         RolesResponseDto savedRole = rolesService.save(rolesDto);
         return ResponseEntity.ok(savedRole);
     }
@@ -40,12 +41,13 @@ public class RolesController implements RolesApi {
     }
 
     @Override
-    public void delete(@PathVariable("idRole") Integer id) {
+    public ResponseEntity<Void> delete(@PathVariable("idRole") Integer id) {
         rolesService.delete(id);
+        return ResponseEntity.status(204).build();
     }
 
     @Override
-    public ResponseEntity<RolesResponseDto> update(@PathVariable("idRole") Integer idRole, RolesRequestDto rolesDto) {
+    public ResponseEntity<RolesResponseDto> update(@PathVariable("idRole") Integer idRole, @RequestBody RolesRequestDto rolesDto) {
         RolesResponseDto updatedRole = rolesService.update(idRole, rolesDto);
         return ResponseEntity.ok(updatedRole);
     }

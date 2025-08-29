@@ -1,5 +1,6 @@
 package com.loic.gestiondestock.dto;
 
+import io.swagger.v3.oas.annotations.media.Schema;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Data;
@@ -12,6 +13,9 @@ import java.math.BigDecimal;
 @NoArgsConstructor
 @AllArgsConstructor
 public class LigneCommandeClientRequestDto {
+    @Schema(hidden=true)
+    private Integer id;
+    private Integer commandeClientId;
     private Integer articleId;
     private BigDecimal quantite;
     private BigDecimal prixUnitaire;
@@ -27,4 +31,6 @@ public class LigneCommandeClientRequestDto {
         // L'association de l'article se fait dans le service à partir de l'id
         return ligne;
     }
-} 
+
+
+}

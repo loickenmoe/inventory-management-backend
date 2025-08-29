@@ -26,5 +26,8 @@ public interface CommandeClientService {
     CommandeClientResponseDto updateLigne(Integer commandeId, LigneCommandeClientRequestDto ligneDto);
 
     CommandeClientResponseDto removeLigne(Integer commandeId, Integer ligneId);
+    List<LigneCommandeClientResponseDto> findAllLignesByCommandeId(Integer commandeId);
+    CommandeClientResponseDto removeAllLignes(Integer commandeId);
+
 }
 

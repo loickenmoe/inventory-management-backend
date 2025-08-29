@@ -6,6 +6,7 @@ import lombok.Data;
 import lombok.NoArgsConstructor;
 
 import java.time.Instant;
+import java.util.Collection;
 import java.util.List;
 
 @Data
@@ -17,6 +18,7 @@ public class VentesRequestDto {
     private Instant dateVente;
     private String commentaire;
     private Integer entrepriseId;
+    private Integer commandeId;
     private List<LigneVenteRequestDto> ligneVentes;
 
     // Méthode utilitaire pour convertir en entité
@@ -29,4 +31,5 @@ public class VentesRequestDto {
         ventes.setEntreprise_id(dto.getEntrepriseId());
         return ventes;
     }
-} 
+
+}

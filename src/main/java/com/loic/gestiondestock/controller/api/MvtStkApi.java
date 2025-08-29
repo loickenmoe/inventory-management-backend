@@ -3,7 +3,6 @@ package com.loic.gestiondestock.controller.api;
 import com.loic.gestiondestock.dto.MvtStkRequestDto;
 import com.loic.gestiondestock.dto.MvtStkResponseDto;
 import io.swagger.v3.oas.annotations.Operation;
-import io.swagger.v3.oas.annotations.parameters.RequestBody;
 import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;

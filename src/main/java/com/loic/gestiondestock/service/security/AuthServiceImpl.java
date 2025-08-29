@@ -8,6 +8,7 @@ import com.loic.gestiondestock.model.Utilisateur;
 import com.loic.gestiondestock.model.Roles;
 import com.loic.gestiondestock.model.security.Role;
 import com.loic.gestiondestock.repository.security.UtilisateurSecurityRepository;
+import com.loic.gestiondestock.service.AuthService;
 import com.loic.gestiondestock.repository.RolesRepository;
 import com.loic.gestiondestock.repository.EntrepriseRepository;
 import lombok.RequiredArgsConstructor;
@@ -16,10 +17,12 @@ import org.springframework.security.authentication.UsernamePasswordAuthenticatio
 import org.springframework.security.core.AuthenticationException;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
+import com.loic.gestiondestock.exception.BadCredentialsException;
+import com.loic.gestiondestock.exception.ErrorCodes;
 
 @Service
 @RequiredArgsConstructor
-public class AuthService {
+public class AuthServiceImpl implements AuthService {
 
     private final UtilisateurSecurityRepository utilisateurSecurityRepository;
     private final RolesRepository rolesRepository;
@@ -28,7 +31,9 @@ public class AuthService {
     private final JwtService jwtService;
     private final AuthenticationManager authenticationManager;
 
+    @Override
     public AuthResponseDto register(RegisterRequestDto request) {
+
         // Vérifier si l'utilisateur existe déjà
         if (utilisateurSecurityRepository.existsByEmail(request.getEmail())) {
             throw new IllegalArgumentException("Email déjà utilisé");
@@ -67,14 +72,17 @@ public class AuthService {
         return response;
     }
 
+    @Override
     public AuthResponseDto login(LoginRequestDto request) {
+
         try {
             authenticationManager.authenticate(
                     new UsernamePasswordAuthenticationToken(request.getEmail(), request.getPassword())
             );
         } catch (AuthenticationException e) {
-            throw new IllegalArgumentException("Identifiants invalides");
+            throw new BadCredentialsException("Identifiants invalides", ErrorCodes.INVALID_CREDENTIALS);
         }
+
         Utilisateur utilisateur = utilisateurSecurityRepository.findByEmailWithRoles(request.getEmail())
                 .orElseThrow(() -> new IllegalArgumentException("Utilisateur non trouvé"));
         String token = jwtService.generateToken(utilisateur);

@@ -21,11 +21,16 @@ public class LigneVenteResponseDto {
     // Méthode utilitaire pour convertir une entité en DTO
     public static LigneVenteResponseDto fromEntity(com.loic.gestiondestock.model.LigneVente ligneVente) {
         if (ligneVente == null) return null;
+
         return LigneVenteResponseDto.builder()
                 .id(ligneVente.getId())
+                .vente(null)
+                .article(ligneVente.getArticle() != null
+                        ? ArticleResponseDto.fromEntity(ligneVente.getArticle())
+                        : null)
                 .quantite(ligneVente.getQuantite())
                 .prixUnitaire(ligneVente.getPrixUnitaire())
                 .entrepriseId(ligneVente.getEntreprise_id())
                 .build();
     }
-} 
+}

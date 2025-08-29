@@ -6,6 +6,7 @@ import lombok.experimental.SuperBuilder;
 
 import java.math.BigDecimal;
 import java.time.Instant;
+import java.util.ArrayList;
 import java.util.List;
 
 @Data
@@ -27,10 +28,11 @@ public class CommandeClient extends AbstractEntity {
     @JoinColumn(name = "client_id")
     private Client client;
 
-    @OneToMany(mappedBy = "commandeClient")
-    private List<LigneCommandeClient> ligneCommandeClients;
+    @OneToMany(mappedBy = "commandeClient", cascade = CascadeType.ALL, orphanRemoval = true, fetch = FetchType.LAZY)
+    private List<LigneCommandeClient> ligneCommandeClients = new ArrayList<>();
 
-    //attribut ajouté dans toutes les classes/entités sauf entreprise et utilisateur pour faciliter la recherche des données
+
+
     @Column(name = "entreprise_id")
     private Integer entreprise_id;
 

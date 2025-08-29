@@ -7,12 +7,11 @@ import com.loic.gestiondestock.service.MvtStkService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RestController;
-import org.springframework.security.access.prepost.PreAuthorize;
 
 import java.util.List;
 
-@PreAuthorize("hasAnyRole('ADMIN', 'MANAGER', 'STOCKISTE', 'ENTREPRISE')")
 @RestController
 public class MvtStkController implements MvtStkApi {
 
@@ -24,7 +23,7 @@ public class MvtStkController implements MvtStkApi {
     }
 
     @Override
-    public ResponseEntity<MvtStkResponseDto> save(MvtStkRequestDto mvtStkDto) {
+    public ResponseEntity<MvtStkResponseDto> save(@RequestBody MvtStkRequestDto mvtStkDto) {
         MvtStkResponseDto savedMvt = mvtStkService.save(mvtStkDto);
         return ResponseEntity.ok(savedMvt);
     }
@@ -45,7 +44,7 @@ public class MvtStkController implements MvtStkApi {
     }
 
     @Override
-    public ResponseEntity<MvtStkResponseDto> update(@PathVariable("idMvtStk") Integer idMvtStk, MvtStkRequestDto mvtStkDto) {
+    public ResponseEntity<MvtStkResponseDto> update(@PathVariable("idMvtStk") Integer idMvtStk, @RequestBody MvtStkRequestDto mvtStkDto) {
         MvtStkResponseDto updatedMvt = mvtStkService.update(idMvtStk, mvtStkDto);
         return ResponseEntity.ok(updatedMvt);
     }

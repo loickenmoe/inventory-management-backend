@@ -42,6 +42,9 @@ public class Article extends AbstractEntity {
     @ManyToOne(fetch = FetchType.LAZY, optional = false)
     @JoinColumn(name = "entreprise_id")
     private Entreprise entreprise;
+
+    private String code;
+
     /*
     @Column(name = "idEntreprise")
     private Integer idEntreprise;

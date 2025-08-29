@@ -1,5 +1,7 @@
 package com.loic.gestiondestock.dto;
 
+import com.loic.gestiondestock.model.Article;
+import com.loic.gestiondestock.model.LigneCommandeClient;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Data;
@@ -19,14 +21,47 @@ public class LigneCommandeClientResponseDto {
     private BigDecimal prixUnitaire;
     private Integer entrepriseId;
 
-    // Méthode utilitaire pour convertir une entité en DTO
-    public static LigneCommandeClientResponseDto fromEntity(com.loic.gestiondestock.model.LigneCommandeClient ligneCommandeClient) {
+    public static LigneCommandeClientResponseDto fromEntity(LigneCommandeClient ligneCommandeClient) {
         if (ligneCommandeClient == null) return null;
+
+        ArticleResponseDto articleDto = null;
+        if (ligneCommandeClient.getArticle() != null) {
+            Article article = ligneCommandeClient.getArticle();
+            articleDto = ArticleResponseDto.builder()
+                    .id(article.getId())
+                    .codeArticle(article.getCodeArticle()) // Utiliser codeArticle au lieu de code
+                    .designation(article.getDesignation())
+                    .prixUnitaire(article.getPrixUnitaire())
+                    .tauxTva(article.getTauxTva())
+                    .prixUnitaireTtc(article.getPrixUnitaireTtc())
+                    .photo(article.getPhoto())
+                    .categorie(
+                            article.getCategorie() != null ? CategorieResponseDto.fromEntity(article.getCategorie()) : null
+                    )
+                    .build();
+        }
+
+        CommandeClientResponseDto commandeDto = null;
+        if (ligneCommandeClient.getCommandeClient() != null) {
+            commandeDto = CommandeClientResponseDto.builder()
+                    .id(ligneCommandeClient.getCommandeClient().getId())
+                    .code(ligneCommandeClient.getCommandeClient().getCode())
+                    .dateCommande(ligneCommandeClient.getCommandeClient().getDateCommande() != null ? 
+                        ligneCommandeClient.getCommandeClient().getDateCommande().atZone(java.time.ZoneId.systemDefault()).toLocalDate() : null)
+                    .entrepriseId(ligneCommandeClient.getCommandeClient().getEntreprise_id())
+                    .ligneCommandeClients(null) // Éviter la référence circulaire
+                    .build();
+        }
+
         return LigneCommandeClientResponseDto.builder()
                 .id(ligneCommandeClient.getId())
+                .commandeClient(commandeDto)
+                .article(articleDto)
                 .quantite(ligneCommandeClient.getQuantite())
                 .prixUnitaire(ligneCommandeClient.getPrixUnitaire())
                 .entrepriseId(ligneCommandeClient.getEntreprise_id())
                 .build();
     }
-} 
+
+
+}

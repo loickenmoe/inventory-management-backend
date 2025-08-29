@@ -22,4 +22,20 @@ public class ArticleResponseDto {
     private String photo;
     private CategorieResponseDto categorie;
     private EntrepriseResponseDto entreprise;
-} 
+
+    // Méthode utilitaire pour convertir une entité en DTO
+    public static ArticleResponseDto fromEntity(com.loic.gestiondestock.model.Article article) {
+        if (article == null) return null;
+        return ArticleResponseDto.builder()
+                .id(article.getId())
+                .codeArticle(article.getCodeArticle())
+                .designation(article.getDesignation())
+                .prixUnitaire(article.getPrixUnitaire())
+                .tauxTva(article.getTauxTva())
+                .prixUnitaireTtc(article.getPrixUnitaireTtc())
+                .photo(article.getPhoto())
+                .categorie(article.getCategorie() != null ? CategorieResponseDto.fromEntity(article.getCategorie()) : null)
+                .entreprise(article.getEntreprise() != null ? EntrepriseResponseDto.fromEntity(article.getEntreprise()) : null)
+                .build();
+    }
+}

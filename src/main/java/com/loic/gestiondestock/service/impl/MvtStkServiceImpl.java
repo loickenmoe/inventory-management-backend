@@ -7,6 +7,7 @@ import com.loic.gestiondestock.exception.ErrorCodes;
 import com.loic.gestiondestock.exception.InvalidEntityException;
 import com.loic.gestiondestock.model.MvtStk;
 import com.loic.gestiondestock.repository.ArticleRepository;
+import com.loic.gestiondestock.repository.EntrepriseRepository;
 import com.loic.gestiondestock.repository.MvtStkRepository;
 import com.loic.gestiondestock.service.MvtStkService;
 import com.loic.gestiondestock.validator.MvtStkValidator;
@@ -25,12 +26,16 @@ public class MvtStkServiceImpl implements MvtStkService {
 
     private final MvtStkRepository mvtStkRepository;
     private final ArticleRepository articleRepository;
+    private final EntrepriseRepository entrepriseRepository;
 
     @Autowired
-    public MvtStkServiceImpl(MvtStkRepository mvtStkRepository, ArticleRepository articleRepository) {
+    public MvtStkServiceImpl(MvtStkRepository mvtStkRepository, ArticleRepository articleRepository, EntrepriseRepository entrepriseRepository) {
         this.mvtStkRepository = mvtStkRepository;
         this.articleRepository = articleRepository;
+        this.entrepriseRepository = entrepriseRepository;
     }
+
+   
 
     @Override
     @Transactional
@@ -61,15 +66,16 @@ public class MvtStkServiceImpl implements MvtStkService {
                     List.of("Article manquant")
             );
         }
-        articleRepository.findById(dto.getArticleId())
+        var article = articleRepository.findById(dto.getArticleId())
                 .orElseThrow(() -> new EntityNotFoundException(
                         "Aucun article avec l'ID " + dto.getArticleId() + " n'a été trouvé",
                         ErrorCodes.ARTICLE_NOT_FOUND
                 ));
         // 3. Persistance du mouvement
         MvtStk entity = MvtStkRequestDto.toEntity(dto);
+        entity.setArticle(article); // Associer l'article à l'entité
         MvtStk saved = mvtStkRepository.save(entity);
-        // 4. Retour du DTO reconstruit
+        // 4. Retour du DTO reconstruit avec le nom de l'entreprise
         return MvtStkResponseDto.fromEntity(saved);
     }
 
@@ -79,8 +85,8 @@ public class MvtStkServiceImpl implements MvtStkService {
             log.error("MvtStk ID is null");
             return null;
         }
-        return mvtStkRepository.findById(id)
-                .map(MvtStkResponseDto::fromEntity)
+        return mvtStkRepository.findByIdWithArticle(id)
+                .map(mvtStk -> MvtStkResponseDto.fromEntity(mvtStk))
                 .orElseThrow(() -> new EntityNotFoundException(
                         "Aucun mouvement de stock avec l'ID " + id + " n'a été trouvé dans la BDD",
                         ErrorCodes.MVT_STK_NOT_FOUND
@@ -89,8 +95,8 @@ public class MvtStkServiceImpl implements MvtStkService {
 
     @Override
     public List<MvtStkResponseDto> findAll() {
-        return mvtStkRepository.findAll().stream()
-                .map(MvtStkResponseDto::fromEntity)
+        return mvtStkRepository.findAllWithArticle().stream()
+                .map(mvtStk -> MvtStkResponseDto.fromEntity(mvtStk))
                 .collect(Collectors.toList());
     }
 
@@ -127,8 +133,18 @@ public class MvtStkServiceImpl implements MvtStkService {
                         "Aucun mouvement de stock avec l'ID " + id + " n'a été trouvé dans la BDD",
                         ErrorCodes.MVT_STK_NOT_FOUND
                 ));
+        // Vérifier et récupérer l'article si l'articleId est fourni
+        var article = dto.getArticleId() != null ?
+                articleRepository.findById(dto.getArticleId())
+                        .orElseThrow(() -> new EntityNotFoundException(
+                                "Aucun article avec l'ID " + dto.getArticleId() + " n'a été trouvé",
+                                ErrorCodes.ARTICLE_NOT_FOUND
+                        )) : null;
         MvtStk toSave = MvtStkRequestDto.toEntity(dto);
         toSave.setId(existing.getId());
+        if (article != null) {
+            toSave.setArticle(article);
+        }
         MvtStk saved = mvtStkRepository.save(toSave);
         return MvtStkResponseDto.fromEntity(saved);
     }

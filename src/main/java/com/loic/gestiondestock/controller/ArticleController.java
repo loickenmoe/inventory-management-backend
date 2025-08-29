@@ -1,4 +1,3 @@
-// com/loic/gestiondestock/controller/ArticleController.java
 package com.loic.gestiondestock.controller;
 
 import com.loic.gestiondestock.controller.api.ArticleApi;
@@ -15,7 +14,7 @@ import org.springframework.util.StringUtils;
 import java.util.List;
 
 @RestController
-@PreAuthorize("hasAnyRole('ADMIN', 'MANAGER', 'VENDEUR', 'ENTREPRISE')")
+@PreAuthorize("hasAnyRole('ADMIN', 'MANAGER', 'ENTREPRISE')")
 public class ArticleController implements ArticleApi {
 
     private final ArticleService articleService;

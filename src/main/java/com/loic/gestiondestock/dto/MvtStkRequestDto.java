@@ -15,7 +15,7 @@ import java.time.Instant;
 @AllArgsConstructor
 public class MvtStkRequestDto {
     private Instant dateMvt;
-    private BigDecimal quantite;
+    private Integer quantite;
     private TypeMvtStk typeMvt;
     private Integer articleId;
     private Integer entrepriseId;
@@ -25,7 +25,7 @@ public class MvtStkRequestDto {
         if (dto == null) return null;
         com.loic.gestiondestock.model.MvtStk mvtStk = new com.loic.gestiondestock.model.MvtStk();
         mvtStk.setDateMvt(dto.getDateMvt());
-        mvtStk.setQuantite(dto.getQuantite());
+        mvtStk.setQuantite(dto.getQuantite() != null ? BigDecimal.valueOf(dto.getQuantite()) : null);
         mvtStk.setTypeMvt(dto.getTypeMvt());
         mvtStk.setEntreprise_id(dto.getEntrepriseId());
         // L'association à l'article se fait dans le service à partir de l'id

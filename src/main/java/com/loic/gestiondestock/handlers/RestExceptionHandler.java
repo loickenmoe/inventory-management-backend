@@ -2,6 +2,7 @@ package com.loic.gestiondestock.handlers;
 
 import com.loic.gestiondestock.exception.EntityNotFoundException;
 import com.loic.gestiondestock.exception.InvalidEntityException;
+import com.loic.gestiondestock.exception.BadCredentialsException;
 import com.loic.gestiondestock.exception.InvalidImageFormatException;
 import com.loic.gestiondestock.exception.ErrorCodes;
 import org.springframework.http.HttpStatus;
@@ -48,6 +49,17 @@ public class RestExceptionHandler extends ResponseEntityExceptionHandler {
         errorDto.setMessage(ex.getMessage());
         errorDto.setErrorCodes(ErrorCodes.IMAGE_FORMAT_NOT_SUPPORTED);
         return errorDto;
+    }
+
+    @ExceptionHandler(BadCredentialsException.class)
+    public ResponseEntity<ErrorDto> handleException(BadCredentialsException exception, WebRequest webRequest) {
+        final HttpStatus badRequest = HttpStatus.BAD_REQUEST;
+        final ErrorDto errorDto = ErrorDto.builder()
+                .errorCodes(exception.getErrorCode())
+                .httpCode(badRequest.value())
+                .message(exception.getMessage())
+                .build();
+        return new ResponseEntity<>(errorDto, badRequest);
     }
 
 

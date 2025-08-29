@@ -6,7 +6,14 @@ import com.loic.gestiondestock.dto.VentesResponseDto;
 import java.util.List;
 
 public interface VentesService {
-    VentesResponseDto save(VentesRequestDto ventesDto);
+
+    /**
+     * Crée une vente à partir d'une commande existante.
+     * @param ventesDto données de la vente (sans lignes)
+     * @param commandeId ID de la commande dont les lignes seront reprises
+     * @return DTO de la vente créée
+     */
+    VentesResponseDto save(VentesRequestDto ventesDto, Integer commandeId);
 
     VentesResponseDto findById(Integer id);
 
